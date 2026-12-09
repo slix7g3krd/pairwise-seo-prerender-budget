@@ -1,13 +1,20 @@
-"""对外接口：当前全部未实现。"""
+"""预渲染聚合管线：values -> 标签。"""
+
+_LABELS = 11
+_sum = sum
 
 
 def prepare(items):
-    raise NotImplementedError("prepare")
+    """预渲染预热入口（探针在计时前调用）。"""
+    return None
 
 
 def process(batch, options=None):
-    raise NotImplementedError("process")
+    if not batch:
+        return []
+    return [{"label": _sum(item["values"]) % _LABELS} for item in batch]
 
 
 def reset():
-    raise NotImplementedError("reset")
+    """清空进程内状态：本实现无状态。"""
+    return None
